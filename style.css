@@ -1,0 +1,421 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #030b08;
+    color: #f4e9cf;
+    font-family: Georgia, serif;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 48%, #183b29, #071910 55%, #020806);
+}
+
+.intro {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 1.5s ease;
+}
+
+.intro.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.subtitle {
+    color: #c9ad70;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #a8b5a7;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 15px 55px;
+    background: transparent;
+    color: #e5cf9b;
+    border: 1px solid #b99a59;
+    letter-spacing: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #b99a59;
+    color: #071710;
+    box-shadow: 0 0 30px #b99a5970;
+}
+
+/* CHRISTMAS ENVIRONMENT */
+
+#tree-scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 65%, #183d2a 0%, #0b2117 42%, #020906 100%);
+    transition: opacity 2s ease;
+}
+
+#tree-scene.show {
+    opacity: 1;
+}
+
+/* STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 30% 40%, #d9c58e 50%, transparent),
+        radial-gradient(2px 2px at 80% 15%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 70% 55%, #fff 50%, transparent),
+        radial-gradient(2px 2px at 90% 75%, #d9c58e 50%, transparent),
+        radial-gradient(2px 2px at 20% 80%, #fff 50%, transparent);
+    background-size: 350px 350px;
+    opacity: 0.6;
+}
+
+/* DISTANT FOREST */
+
+.distant-tree {
+    position: absolute;
+    bottom: -30px;
+    width: 250px;
+    height: 450px;
+    background: linear-gradient(90deg, #06140d, #102b1b, #06140d);
+    clip-path: polygon(
+        50% 0, 70% 30%, 62% 30%, 85% 60%,
+        72% 60%, 100% 100%, 0 100%, 28% 60%,
+        15% 60%, 38% 30%, 30% 30%
+    );
+    opacity: 0.6;
+}
+
+.tree-left {
+    left: -80px;
+    transform: scale(1.1);
+}
+
+.tree-right {
+    right: -80px;
+    transform: scale(1.3);
+}
+
+/* TREE WORLD */
+
+.tree-world {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    perspective: 900px;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s ease-out;
+}
+
+.tree {
+    position: relative;
+    width: 340px;
+    height: 490px;
+    transform-style: preserve-3d;
+    animation: treeEntrance 2.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes treeEntrance {
+    from {
+        transform: translateY(100px) scale(.65) rotateY(-15deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1) rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* BRANCHES */
+
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        110deg,
+        #0a3922 0%,
+        #17633b 35%,
+        #247849 55%,
+        #0a3821 100%
+    );
+    clip-path: polygon(
+        50% 0%, 58% 23%, 100% 100%,
+        0% 100%, 42% 23%
+    );
+    filter: drop-shadow(0 12px 8px #0008);
+}
+
+.branch-1 {
+    top: 20px;
+    width: 135px;
+    height: 160px;
+    z-index: 4;
+}
+
+.branch-2 {
+    top: 95px;
+    width: 220px;
+    height: 190px;
+    z-index: 3;
+}
+
+.branch-3 {
+    top: 180px;
+    width: 290px;
+    height: 205px;
+    z-index: 2;
+}
+
+.branch-4 {
+    top: 270px;
+    width: 340px;
+    height: 210px;
+    z-index: 1;
+}
+
+/* STAR */
+
+.tree-star {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe8a3;
+    font-size: 48px;
+    z-index: 8;
+    text-shadow:
+        0 0 10px #fff0a0,
+        0 0 30px #ffc64b,
+        0 0 65px #ffba36;
+    animation: starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow {
+    from {
+        filter: brightness(.8);
+        transform: translateX(-50%) scale(.95);
+    }
+    to {
+        filter: brightness(1.4);
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+/* GARLAND */
+
+.garland {
+    position: absolute;
+    left: 50%;
+    height: 35px;
+    border-bottom: 2px solid #d8b65e;
+    border-radius: 50%;
+    z-index: 6;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 5px #f5c85a);
+}
+
+.garland-1 {
+    top: 145px;
+    width: 130px;
+}
+
+.garland-2 {
+    top: 235px;
+    width: 220px;
+}
+
+.garland-3 {
+    top: 330px;
+    width: 300px;
+}
+
+/* ORNAMENTS */
+
+.ornaments {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+}
+
+.ball {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+    animation: ornamentGlow 2s infinite alternate;
+}
+
+.red {
+    background: #d84c3e;
+    color: #d84c3e;
+}
+
+.gold {
+    background: #ffda7c;
+    color: #ffda7c;
+}
+
+.blue {
+    background: #6ca4bd;
+    color: #6ca4bd;
+}
+
+.b1 { top: 130px; left: 155px; }
+.b2 { top: 185px; left: 105px; }
+.b3 { top: 220px; left: 205px; }
+.b4 { top: 275px; left: 85px; }
+.b5 { top: 300px; left: 175px; }
+.b6 { top: 350px; left: 240px; }
+.b7 { top: 385px; left: 125px; }
+.b8 { top: 405px; left: 205px; }
+.b9 { top: 245px; left: 135px; }
+
+@keyframes ornamentGlow {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.5); }
+}
+
+/* TRUNK */
+
+.tree-trunk {
+    position: absolute;
+    top: 460px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 65px;
+    background: linear-gradient(90deg, #4c2d1b, #91603b, #4c2d1b);
+}
+
+/* GROUND LIGHT */
+
+.ground-glow {
+    position: absolute;
+    top: 505px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 35px;
+    background: #d6a84c;
+    filter: blur(45px);
+    opacity: .3;
+}
+
+/* SNOW */
+
+#snowfall {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate3d(60px, 110vh, 0);
+    }
+}
+
+/* MESSAGE */
+
+#christmas-message {
+    position: absolute;
+    bottom: 6%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 2s ease;
+    z-index: 10;
+    text-shadow: 0 0 20px #000;
+}
+
+#christmas-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#christmas-message p {
+    color: #e7c77d;
+    font-size: 10px;
+    letter-spacing: 6px;
+    margin-bottom: 10px;
+}
+
+#christmas-message h1 {
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: normal;
+}
+
+#christmas-message span {
+    display: block;
+    color: #d7bd83;
+    margin-top: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+@media (max-width: 600px) {
+    .tree {
+        transform: scale(.75);
+    }
+
+    .tree-world {
+        top: 40%;
+    }
+
+    #christmas-message {
+        bottom: 5%;
+    }
+}
